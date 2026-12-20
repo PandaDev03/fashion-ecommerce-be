@@ -14,6 +14,7 @@ import type { Response } from 'express';
 
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { UserRole } from 'src/common/enums/role.enum';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 import { createPaginatedResponse } from 'src/common/utils/function';
 import { ExportUsersDto } from './dto/export-user.dto';
 import { GetAllUserDto } from './dto/get-all-user.dto';
@@ -49,7 +50,7 @@ export class UserController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin người dùng thất bại: ${error?.message ?? error}`,
+        message: `Lấy thông tin người dùng thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -82,7 +83,7 @@ export class UserController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin người dùng thất bại: ${error?.message ?? error}`,
+        message: `Lấy thông tin người dùng thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -113,7 +114,7 @@ export class UserController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Export dữ liệu thất bại: ${error?.message ?? error}`,
+        message: `Export dữ liệu thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -147,7 +148,7 @@ export class UserController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Cập nhật thông tin người dùng thất bại: ${error?.message ?? error}`,
+        message: `Cập nhật thông tin người dùng thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -180,7 +181,7 @@ export class UserController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Cập nhật thông tin người dùng thất bại: ${error?.message ?? error}`,
+        message: `Cập nhật thông tin người dùng thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -213,7 +214,7 @@ export class UserController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Đổi mật khẩu thất bại: ${error?.message ?? error}`,
+        message: `Đổi mật khẩu thất bại: ${getErrorMessage(error)}`,
       });
     }
   }

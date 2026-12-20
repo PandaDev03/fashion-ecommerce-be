@@ -14,6 +14,7 @@ import {
   cloudinaryStorageBrandLogo,
   cloudinaryStorageImage,
 } from './cloudinary-storage.config';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 
 @Controller('cloudinary')
 export class CloudinaryController {
@@ -44,7 +45,7 @@ export class CloudinaryController {
     } catch (error) {
       return res
         .status(500)
-        .json({ message: error?.message ?? error, statusCode: 500 });
+        .json({ message: getErrorMessage(error), statusCode: 500 });
     }
   }
 
@@ -73,7 +74,7 @@ export class CloudinaryController {
     } catch (error) {
       return res
         .status(500)
-        .json({ message: error?.message ?? error, statusCode: 500 });
+        .json({ message: getErrorMessage(error), statusCode: 500 });
     }
   }
 
@@ -102,7 +103,7 @@ export class CloudinaryController {
     } catch (error) {
       return res
         .status(500)
-        .json({ message: error?.message ?? error, statusCode: 500 });
+        .json({ message: getErrorMessage(error), statusCode: 500 });
     }
   }
 }

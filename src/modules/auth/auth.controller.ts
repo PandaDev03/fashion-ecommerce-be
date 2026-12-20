@@ -15,6 +15,7 @@ import { ConfigService } from '@nestjs/config';
 import type { Response } from 'express';
 
 import { Public } from 'src/common/decorators/public.decorator';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 import { UserService } from '../user/user.service';
 import { AuthService } from './auth.service';
 import { RequestPasswordResetDto } from './dto/request-password-reset.dto';
@@ -64,10 +65,10 @@ export class AuthController {
         message: 'Đăng ký tài khoản thành công',
         data: result,
       });
-    } catch (error) {
+    } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng ký thất bại: ${error?.message ?? error}`,
+        message: `Đăng ký thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -108,7 +109,7 @@ export class AuthController {
         message: 'Đăng nhập thành công',
         data: { accessToken: result.accessToken },
       });
-    } catch (error) {
+    } catch (error: unknown) {
       if (
         error instanceof InternalServerErrorException ||
         error instanceof BadRequestException
@@ -117,7 +118,7 @@ export class AuthController {
 
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng nhập thất bại: ${error?.message ?? error}`,
+        message: `Đăng nhập thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -158,10 +159,10 @@ export class AuthController {
         message: 'Đăng nhập thành công',
         data: { accessToken: result.accessToken },
       });
-    } catch (error) {
+    } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng nhập thất bại: ${error?.message ?? error}`,
+        message: `Đăng nhập thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -198,10 +199,10 @@ export class AuthController {
         message: 'Làm mới token thành công',
         data: { accessToken: newAccessToken },
       });
-    } catch (error) {
+    } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Refresh token thất bại: ${error?.message ?? error}`,
+        message: `Refresh token thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -217,10 +218,10 @@ export class AuthController {
       return res
         .status(200)
         .json({ statusCode: 200, message: 'Đăng xuất thành công' });
-    } catch (error) {
+    } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng xuất thất bại: ${error?.message ?? error}`,
+        message: `Đăng xuất thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -241,10 +242,10 @@ export class AuthController {
         message:
           'Yêu cầu đã được ghi nhận. Nếu email này đã đăng ký, bạn sẽ nhận được hướng dẫn đổi mật khẩu trong hộp thư đến (kiểm tra cả hòm thư Spam)',
       });
-    } catch (error) {
+    } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Không thể xử lý yêu cầu: ${error?.message ?? error}`,
+        message: `Không thể xử lý yêu cầu: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -264,14 +265,19 @@ export class AuthController {
         message:
           'Mật khẩu của bạn đã được cập nhật thành công. Vui lòng sử dụng mật khẩu mới để đăng nhập',
       });
-    } catch (error) {
-      if (error.name === 'TokenExpiredError' || error.status === 400)
+    } catch (error: unknown) {
+      if (
+        typeof error === 'object' &&
+        error !== null &&
+        (('name' in error && error.name === 'TokenExpiredError') ||
+          ('status' in error && error.status === 400))
+      )
         throw new BadRequestException(
           'Liên kết khôi phục mật khẩu đã hết hạn hoặc không hợp lệ.',
         );
 
       throw new InternalServerErrorException(
-        `Không thể thực hiện đổi mật khẩu: ${error.message}`,
+        `Không thể thực hiện đổi mật khẩu: ${getErrorMessage(error)}`,
       );
     }
   }

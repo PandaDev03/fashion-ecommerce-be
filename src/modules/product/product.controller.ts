@@ -17,6 +17,10 @@ import { AuthGuard } from '@nestjs/passport';
 import type { Response } from 'express';
 
 import { FilesInterceptor } from '@nestjs/platform-express';
+import { Public } from 'src/common/decorators/public.decorator';
+import { Roles } from 'src/common/decorators/roles.decorator';
+import { UserRole } from 'src/common/enums/role.enum';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 import { createPaginatedResponse } from 'src/common/utils/function';
 import { cloudinaryStorageImage } from '../cloudinary/cloudinary-storage.config';
 import { CreateProductVariantDto } from './dto/create-product-variant.dto';
@@ -30,9 +34,6 @@ import { GetProductDto } from './dto/get-product.dto';
 import { UpdateProductVariantDto } from './dto/update-product-variant.dto';
 import { UpdateProductDto } from './dto/update-product.dto';
 import { ProductService } from './product.service';
-import { Public } from 'src/common/decorators/public.decorator';
-import { Roles } from 'src/common/decorators/roles.decorator';
-import { UserRole } from 'src/common/enums/role.enum';
 
 @Controller('products')
 export class ProductController {
@@ -64,7 +65,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin sản phẩm thất bại ${error?.message ?? error}`,
+        message: `Lấy thông tin sản phẩm thất bại ${getErrorMessage(error)}`,
       });
     }
   }
@@ -93,7 +94,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin sản phẩm thất bại ${error?.message ?? error}`,
+        message: `Lấy thông tin sản phẩm thất bại ${getErrorMessage(error)}`,
       });
     }
   }
@@ -124,7 +125,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin thuộc tính thất bại ${error?.message ?? error}`,
+        message: `Lấy thông tin thuộc tính thất bại ${getErrorMessage(error)}`,
       });
     }
   }
@@ -165,7 +166,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Thêm mới sản phẩm thất bại: ${error?.message ?? error}`,
+        message: `Thêm mới sản phẩm thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -196,7 +197,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Thêm mới biến thể thất bại: ${error?.message ?? error}`,
+        message: `Thêm mới biến thể thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -227,7 +228,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Cập nhật sản phẩm thất bại: ${error?.message ?? error}`,
+        message: `Cập nhật sản phẩm thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -258,7 +259,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Cập nhật biến thể thất bại: ${error?.message ?? error}`,
+        message: `Cập nhật biến thể thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -287,7 +288,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Xóa biến thể thất bại: ${error?.message ?? error}`,
+        message: `Xóa biến thể thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -316,7 +317,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Xóa sản phẩm thất bại: ${error?.message ?? error}`,
+        message: `Xóa sản phẩm thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -343,7 +344,7 @@ export class ProductController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Xóa sản phẩm thất bại: ${error?.message ?? error}`,
+        message: `Xóa sản phẩm thất bại: ${getErrorMessage(error)}`,
       });
     }
   }

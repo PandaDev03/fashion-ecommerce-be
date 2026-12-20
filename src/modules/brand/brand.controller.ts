@@ -16,6 +16,7 @@ import type { Response } from 'express';
 import { Public } from 'src/common/decorators/public.decorator';
 import { Roles } from 'src/common/decorators/roles.decorator';
 import { UserRole } from 'src/common/enums/role.enum';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 import { createPaginatedResponse } from 'src/common/utils/function';
 import { BrandService } from './brand.service';
 import { CreateBrandDto } from './dto/create-brand.dto';
@@ -54,7 +55,7 @@ export class BrandController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin thương hiệu thất bại ${error?.message ?? error}`,
+        message: `Lấy thông tin thương hiệu thất bại ${getErrorMessage(error)}`,
       });
     }
   }
@@ -81,7 +82,7 @@ export class BrandController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin thất bại: ${error?.message ?? error}`,
+        message: `Lấy thông tin thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -111,7 +112,7 @@ export class BrandController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Tạo thương hiệu thất bại ${error?.message ?? error}`,
+        message: `Tạo thương hiệu thất bại ${getErrorMessage(error)}`,
       });
     }
   }
@@ -141,7 +142,7 @@ export class BrandController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Cập nhật thương hiệu thất bại ${error?.message ?? error}`,
+        message: `Cập nhật thương hiệu thất bại ${getErrorMessage(error)}`,
       });
     }
   }
@@ -169,7 +170,7 @@ export class BrandController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Xóa thương hiệu thất bại: ${error?.message ?? error}`,
+        message: `Xóa thương hiệu thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -195,7 +196,7 @@ export class BrandController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Xóa thương hiệu thất bại: ${error?.message ?? error}`,
+        message: `Xóa thương hiệu thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
