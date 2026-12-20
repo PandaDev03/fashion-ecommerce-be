@@ -2,8 +2,9 @@ import { Controller, Get, Param, Post, Query, Res } from '@nestjs/common';
 import type { Response } from 'express';
 
 import { Public } from 'src/common/decorators/public.decorator';
-import { RecommendationService } from './recommendation.service';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 import { createPaginatedResponse } from 'src/common/utils/function';
+import { RecommendationService } from './recommendation.service';
 
 @Controller('recommendations')
 export class RecommendationController {
@@ -39,7 +40,7 @@ export class RecommendationController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin sản phẩm thất bại: ${error?.message ?? error}`,
+        message: `Lấy thông tin sản phẩm thất bại: ${getErrorMessage(error) ?? error}`,
       });
     }
   }
@@ -71,7 +72,7 @@ export class RecommendationController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin sản phẩm thất bại: ${error?.message ?? error}`,
+        message: `Lấy thông tin sản phẩm thất bại: ${getErrorMessage(error) ?? error}`,
       });
     }
   }

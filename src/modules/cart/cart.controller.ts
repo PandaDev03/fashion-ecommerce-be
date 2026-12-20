@@ -1,10 +1,10 @@
-import { Body, Controller, Post, Res, UseGuards } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
+import { Body, Controller, Post, Res } from '@nestjs/common';
 import type { Response } from 'express';
 
+import { Public } from 'src/common/decorators/public.decorator';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 import { CartService } from './cart.service';
 import { GetCartDto } from './dto/get-cart.dto';
-import { Public } from 'src/common/decorators/public.decorator';
 
 @Controller('carts')
 export class CartController {
@@ -30,7 +30,7 @@ export class CartController {
     } catch (error) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Lấy thông tin giỏ hàng thất bại ${error?.message ?? error}`,
+        message: `Lấy thông tin giỏ hàng thất bại ${getErrorMessage(error)}`,
       });
     }
   }

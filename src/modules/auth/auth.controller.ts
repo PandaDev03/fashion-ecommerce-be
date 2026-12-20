@@ -15,6 +15,7 @@ import { ConfigService } from '@nestjs/config';
 import type { Response } from 'express';
 
 import { Public } from 'src/common/decorators/public.decorator';
+import { getErrorMessage } from 'src/common/utils/error.utils';
 import { UserService } from '../user/user.service';
 import { AuthService } from './auth.service';
 import { RequestPasswordResetDto } from './dto/request-password-reset.dto';
@@ -39,21 +40,6 @@ export class AuthController {
       maxAge: maxAge,
       sameSite: 'lax' as const,
     };
-  }
-
-  private getErrorMessage(error: unknown): string {
-    if (error instanceof Error) return error?.message;
-    if (typeof error === 'string') return error;
-
-    if (
-      typeof error === 'object' &&
-      error !== null &&
-      'message' in error &&
-      typeof error?.message === 'string'
-    )
-      return error?.message as string;
-
-    return 'Lỗi không xác định';
   }
 
   @Public()
@@ -82,7 +68,7 @@ export class AuthController {
     } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng ký thất bại: ${this.getErrorMessage(error)}`,
+        message: `Đăng ký thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -132,7 +118,7 @@ export class AuthController {
 
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng nhập thất bại: ${this.getErrorMessage(error)}`,
+        message: `Đăng nhập thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -176,7 +162,7 @@ export class AuthController {
     } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng nhập thất bại: ${this.getErrorMessage(error)}`,
+        message: `Đăng nhập thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -216,7 +202,7 @@ export class AuthController {
     } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Refresh token thất bại: ${this.getErrorMessage(error)}`,
+        message: `Refresh token thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -235,7 +221,7 @@ export class AuthController {
     } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Đăng xuất thất bại: ${this.getErrorMessage(error)}`,
+        message: `Đăng xuất thất bại: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -259,7 +245,7 @@ export class AuthController {
     } catch (error: unknown) {
       return res.status(500).json({
         statusCode: 500,
-        message: `Không thể xử lý yêu cầu: ${this.getErrorMessage(error)}`,
+        message: `Không thể xử lý yêu cầu: ${getErrorMessage(error)}`,
       });
     }
   }
@@ -291,7 +277,7 @@ export class AuthController {
         );
 
       throw new InternalServerErrorException(
-        `Không thể thực hiện đổi mật khẩu: ${this.getErrorMessage(error)}`,
+        `Không thể thực hiện đổi mật khẩu: ${getErrorMessage(error)}`,
       );
     }
   }
